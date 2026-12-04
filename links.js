@@ -47,6 +47,13 @@ window.PORTAL_LINKS = [
     icon: "🧩",
     group: "Claude Artifacts",
   },
+  {
+    title: "경조사 장부",
+    url: "https://claude.ai/artifact/3Z1p1WXDwSFfmKXRWaqVyr",
+    desc: "낸·받은 경조사 기록",
+    icon: "📒",
+    group: "Claude Artifacts",
+  },
 
   // ── Atlassian ────────────────────────────────
   {
