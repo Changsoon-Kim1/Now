@@ -55,7 +55,7 @@ window.PORTAL_LINKS = [
     group: "Claude Artifacts",
   },
   {
-    title: "책과 영화 기록",
+    title: "책과 영화 기록 v0.1.0",
     url: "https://claude.ai/artifact/42h7737swJehA7rTJmVaV5",
     desc: "읽은 책·본 영화 기록",
     icon: "🎬",
