@@ -8,9 +8,9 @@
 window.PORTAL_LINKS = [
   // ── GitHub Pages ─────────────────────────────
   {
-    title: "GPXTracker",
-    url: "https://changsoon-kim1.github.io/GPXTracker/",
-    desc: "GPX 경로 기록·보기",
+    title: "GPSTracker",
+    url: "https://changsoon-kim1.github.io/GPSTracker/",
+    desc: "GPS 위치 기록",
     icon: "🗺️",
     group: "GitHub Pages",
   },
