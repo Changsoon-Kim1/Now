@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now · 내 프로젝트 포털</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7280;
+    --line: #e5e7eb; --accent: #2f6fed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111418; --card: #1a1f26; --text: #e8ebf0; --muted: #9aa3af; --line: #2a313b; --accent: #6b9bff; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
+  header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  header p { margin: 0 0 20px; color: var(--muted); }
+  #search {
+    width: 100%; padding: 12px 14px; font-size: 1rem; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+  }
+  #search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  h2 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin: 28px 0 10px; letter-spacing: .02em; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  a.card {
+    display: flex; gap: 12px; align-items: center; padding: 14px 16px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    color: inherit; text-decoration: none; min-height: 72px;
+    transition: border-color .15s, transform .15s;
+  }
+  a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
+  .icon { font-size: 1.6rem; width: 2rem; text-align: center; flex: none; }
+  .title { font-weight: 600; }
+  .desc { color: var(--muted); font-size: .875rem; }
+  .host { color: var(--muted); font-size: .75rem; }
+  .empty { color: var(--muted); margin-top: 24px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>내 프로젝트 포털</h1>
+    <p>직접 만든 프로젝트와 웹 앱 바로가기</p>
+  </header>
+  <input id="search" type="search" placeholder="검색…" aria-label="바로가기 검색">
+  <div id="list"></div>
+  <p id="empty" class="empty" hidden>검색 결과가 없습니다.</p>
+  <footer>목록은 <code>links.js</code>에서 수정합니다.</footer>
+</main>
+<script src="links.js"></script>
+<script>
+  const links = window.PORTAL_LINKS || [];
+  const list = document.getElementById("list");
+  const empty = document.getElementById("empty");
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function render(q) {
+    q = (q || "").trim().toLowerCase();
+    list.textContent = "";
+    const groups = new Map();
+    for (const l of links) {
+      const hay = [l.title, l.desc, l.group, l.url].join(" ").toLowerCase();
+      if (q && !hay.includes(q)) continue;
+      const g = l.group || "기타";
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(l);
+    }
+    for (const [g, items] of groups) {
+      list.appendChild(el("h2", "", `${g} (${items.length})`));
+      const grid = el("div", "grid");
+      for (const l of items) {
+        const a = el("a", "card");
+        a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+        a.appendChild(el("span", "icon", l.icon || "🔗"));
+        const body = el("div");
+        body.appendChild(el("div", "title", l.title));
+        if (l.desc) body.appendChild(el("div", "desc", l.desc));
+        try { body.appendChild(el("div", "host", new URL(l.url).hostname)); } catch {}
+        a.appendChild(body);
+        grid.appendChild(a);
+      }
+      list.appendChild(grid);
+    }
+    empty.hidden = groups.size > 0;
+  }
+
+  document.getElementById("search").addEventListener("input", e => render(e.target.value));
+  render();
+</script>
+</body>
+</html>

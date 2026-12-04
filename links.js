@@ -1,0 +1,50 @@
+// 포털에 표시할 바로가기 목록입니다.
+// 새 항목을 추가하려면 아래 배열에 { ... } 블록을 하나 복사해 넣고 값을 바꾸세요.
+//   title : 카드 제목
+//   url   : 이동할 주소
+//   desc  : 짧은 설명 (선택)
+//   icon  : 이모지 하나 (선택)
+//   group : 묶음 이름. 같은 group끼리 한 섹션에 모입니다.
+window.PORTAL_LINKS = [
+  // ── GitHub Pages ─────────────────────────────
+  {
+    title: "GPXTracker",
+    url: "https://changsoon-kim1.github.io/GPXTracker/",
+    desc: "GPX 경로 기록·보기",
+    icon: "🗺️",
+    group: "GitHub Pages",
+  },
+  {
+    title: "TravelPlan",
+    url: "https://changsoon-kim1.github.io/TravelPlan/",
+    desc: "여행 계획",
+    icon: "✈️",
+    group: "GitHub Pages",
+  },
+
+  // ── Claude Artifacts ─────────────────────────
+  {
+    title: "증여·상속 기록",
+    url: "https://claude.ai/artifact/YBTRL3QYXAEJBmHixPLDfD",
+    icon: "📜",
+    group: "Claude Artifacts",
+  },
+  {
+    title: "부모님 자산 관리",
+    url: "https://claude.ai/artifact/UnJ95hoSbytudqJMTdh7ow",
+    icon: "🏦",
+    group: "Claude Artifacts",
+  },
+  {
+    title: "History Zoom",
+    url: "https://claude.ai/artifact/PX8oJyCgxugk8Kwr1JEcpW",
+    icon: "🕰️",
+    group: "Claude Artifacts",
+  },
+  {
+    title: "Cosmetics_v3 부품도",
+    url: "https://claude.ai/artifact/Pd8J8JUpHn4mARTmaKLut8",
+    icon: "🧩",
+    group: "Claude Artifacts",
+  },
+];
