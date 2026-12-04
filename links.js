@@ -54,6 +54,13 @@ window.PORTAL_LINKS = [
     icon: "📒",
     group: "Claude Artifacts",
   },
+  {
+    title: "책과 영화 기록",
+    url: "https://claude.ai/artifact/42h7737swJehA7rTJmVaV5",
+    desc: "읽은 책·본 영화 기록",
+    icon: "🎬",
+    group: "Claude Artifacts",
+  },
 
   // ── Atlassian ────────────────────────────────
   {
