@@ -47,4 +47,20 @@ window.PORTAL_LINKS = [
     icon: "🧩",
     group: "Claude Artifacts",
   },
+
+  // ── Atlassian ────────────────────────────────
+  {
+    title: "Confluence",
+    url: "https://flsoon.atlassian.net/wiki",
+    desc: "문서·위키",
+    icon: "📘",
+    group: "Atlassian",
+  },
+  {
+    title: "Jira",
+    url: "https://flsoon.atlassian.net/jira",
+    desc: "업무·이슈 관리",
+    icon: "✅",
+    group: "Atlassian",
+  },
 ];
