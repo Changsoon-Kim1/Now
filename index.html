@@ -54,7 +54,10 @@
   <p id="empty" class="empty" hidden>검색 결과가 없습니다.</p>
   <footer>목록은 <code>links.js</code>에서 수정합니다.</footer>
 </main>
-<script src="links.js"></script>
+<script>
+  // 캐시 때문에 수정한 목록이 늦게 보이지 않도록 매번 새로 불러옵니다.
+  document.write('<script src="links.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script>
   const links = window.PORTAL_LINKS || [];
   const list = document.getElementById("list");
