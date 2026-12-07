@@ -61,6 +61,13 @@ window.PORTAL_LINKS = [
     icon: "🎬",
     group: "Claude Artifacts",
   },
+  {
+    title: "퇴직연금 인출 시뮬레이터",
+    url: "https://claude.ai/artifact/6z3XqP8RdP98xpDXErN2cN",
+    desc: "퇴직연금 인출 계획 시뮬레이션",
+    icon: "💰",
+    group: "Claude Artifacts",
+  },
 
   // ── Atlassian ────────────────────────────────
   {
