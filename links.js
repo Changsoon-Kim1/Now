@@ -62,6 +62,13 @@ window.PORTAL_LINKS = [
     icon: "💰",
     group: "Claude Artifacts",
   },
+  {
+    title: "2026 금융소득 계산기",
+    url: "https://claude.ai/artifact/N74ZgsvZkkCmtT419V67jZ",
+    desc: "금융소득 종합과세 계산",
+    icon: "🧮",
+    group: "Claude Artifacts",
+  },
 
   // ── Atlassian ────────────────────────────────
   {
