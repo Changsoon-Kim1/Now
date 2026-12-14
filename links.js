@@ -69,6 +69,13 @@ window.PORTAL_LINKS = [
     icon: "🧮",
     group: "Claude Artifacts",
   },
+  {
+    title: "카드 소비 이력",
+    url: "https://claude.ai/artifact/Qso6WcMhUAyVcJsV5mWLQe",
+    desc: "카드 사용 내역·가계부",
+    icon: "💳",
+    group: "Claude Artifacts",
+  },
 
   // ── Atlassian ────────────────────────────────
   {
