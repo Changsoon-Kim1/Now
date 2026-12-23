@@ -76,6 +76,13 @@ window.PORTAL_LINKS = [
     icon: "💳",
     group: "Claude Artifacts",
   },
+  {
+    title: "건강 이력 관리",
+    url: "https://claude.ai/artifact/LtgfyNzTMVseNZZBtC89oG",
+    desc: "건강 이력 기록",
+    icon: "🩺",
+    group: "Claude Artifacts",
+  },
 
   // ── Atlassian ────────────────────────────────
   {
